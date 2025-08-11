@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mrunali's Portfolio</title>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA4_MEASUREMENT_ID"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+      gtag('config', 'G-1VXKRZTMZM'); // REPLACE with your actual GA4 Measurement ID (e.g., G-XXXXXXXXXX)
+    </script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS CSS for scroll animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Custom styles for animations and general look */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Dark background inspired by GitHub dark mode */
+            color: #c9d1d9; /* Light text color */
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        /* Smooth scroll for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Card hover effect for projects and certificates */
+        .project-card, .certificate-card, .skill-card, .experience-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover, .certificate-card:hover, .skill-card:hover, .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Custom button styling */
+        .btn-primary {
+            background-image: linear-gradient(to right, #6366f1, #8b5cf6); /* Indigo to Violet gradient */
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px; /* Fully rounded */
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background-color: #4b5563; /* Gray-600 */
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            background-color: #6b7280; /* Gray-700 */
+        }
+
+
+        /* Responsive image placeholder */
+        .placeholder-image {
+            background-color: #21262d; /* Darker background for placeholders */
+            color: #8b949e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            height: 200px; /* Default height */
+            object-fit: cover;
+        }
+
+        /* Typing effect cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.2em; /* Adjust based on font size */
+            background-color: white;
+            margin-left: 4px;
+            animation: blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { background-color: transparent }
+            50% { background-color: white; }
+        }
+
+        /* Enhanced Hero Background Animations */
+        @keyframes blob-move-1 {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+            25% { transform: translate(20px, -30px) scale(1.05); opacity: 0.25; }
+            50% { transform: translate(-10px, 40px) scale(1.1); opacity: 0.3; }
+            75% { transform: translate(30px, -20px) scale(1.02); opacity: 0.28; }
+        }
+        @keyframes blob-move-2 {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+            25% { transform: translate(-25px, 35px) scale(1.1); opacity: 0.3; }
+            50% { transform: translate(15px, -20px) scale(1.07); opacity: 0.27; }
+            75% { transform: translate(-30px, 10px) scale(1.03); opacity: 0.22; }
+        }
+
+        .animate-blob-1 {
+            animation: blob-move-1 12s infinite ease-in-out;
+        }
+        .animate-blob-2 {
+            animation: blob-move-2 10s infinite ease-in-out;
+        }
+
+        /* Social Media Glow */
+        .social-icon-glow:hover {
+            filter: drop-shadow(0 0 8px var(--icon-color));
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <!-- Navigation Bar -->
+    <nav class="fixed top-0 left-0 right-0 bg-gray-900 bg-opacity-90 z-50 shadow-lg transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-bold text-white hover:text-indigo-400 transition duration-300">Mrunali's Portfolio</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#about" class="text-gray-300 hover:text-white transition duration-300">About</a>
+                <a href="#skills" class="text-gray-300 hover:text-white transition duration-300">Skills</a>
+                <a href="#experience" class="text-gray-300 hover:text-white transition duration-300">Experience</a>
+                <a href="#certificates" class="text-gray-300 hover:text-white transition duration-300">Certificates</a>
+                <a href="#projects" class="text-gray-300 hover:text-white transition duration-300">Projects</a>
+                <a href="#contact" class="text-gray-300 hover:text-white transition duration-300">Contact</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gray-800 py-2">
+            <a href="#about" class="block px-6 py-2 text-gray-300 hover:bg-gray-700 hover:text-white transition duration-300 mobile-nav-link">About</a>
+            <a href="#skills" class="block px-6 py-2 text-gray-300 hover:bg-gray-700 hover:text-white transition duration-300 mobile-nav-link">Skills</a>
+            <a href="#experience" class="block px-6 py-2 text-gray-300 hover:bg-gray-700 hover:text-white transition duration-300 mobile-nav-link">Experience</a>
+            <a href="#certificates" class="block px-6 py-2 text-gray-300 hover:bg-gray-700 hover:text-white transition duration-300 mobile-nav-link">Certificates</a>
+            <a href="#projects" class="block px-6 py-2 text-gray-300 hover:bg-gray-700 hover:text-white transition duration-300 mobile-nav-link">Projects</a>
+            <a href="#contact" class="block px-6 py-2 text-gray-300 hover:bg-gray-700 hover:text-white transition duration-300 mobile-nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative h-screen flex items-center justify-center text-center px-6 bg-gradient-to-br from-gray-900 to-black overflow-hidden">
+            <!-- Background animation elements (dynamic blobs) -->
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="w-96 h-96 bg-indigo-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob-1"></div>
+                <div class="w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob-2 delay-1000"></div>
+            </div>
+            <div class="relative z-10" data-aos="fade-up" data-aos-once="true">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-tight mb-4">
+                    Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-500">Mrunali Kamerikar</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8">
+                    A passionate <span id="typing-text" class="font-semibold text-indigo-300"></span><span class="typing-cursor"></span>
+                </p>
+                <a href="#projects" class="btn-primary inline-block">View My Work</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20 md:py-28 bg-gray-900 px-6">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-4xl font-bold text-white text-center mb-12" data-aos="fade-up">About Me</h2>
+                <div class="flex flex-col md:flex-row items-center md:space-x-12">
+                    <div class="md:w-1/3 mb-8 md:mb-0" data-aos="fade-right">
+                        <!-- Mrunali's Photo -->
+                        <img src="images/Mrunali_Photo.png" alt="Mrunali Kamerikar's Photo" class="rounded-full w-48 h-48 mx-auto object-cover border-4 border-indigo-500 shadow-lg" onerror="this.onerror=null; this.src='https://placehold.co/300x300/1a202c/a0aec0?text=Mrunali\'s+Photo';" />
+                    </div>
+                    <div class="md:w-2/3 text-lg text-gray-300 leading-relaxed text-center md:text-left" data-aos="fade-left">
+                        <p class="mb-4">
+                            Hello! I'm Mrunali Kamerikar, an aspiring Data Scientist with a solid foundation in Artificial Intelligence, Machine Learning, and Data Analytics. Currently pursuing a degree at Medi-Caps University, I am proficient in Python and data analysis tools, with a focus on solving real-world problems through data-driven approaches.
+                        </p>
+                        <p class="mb-4">
+                            I am committed to continuous learning, clean code practices, and building impactful, scalable solutions. My academic journey has equipped me with a strong foundation in algorithms, data structures, and various programming paradigms.
+                        </p>
+                        <p class="mb-8">
+                            I thrive on tackling complex challenges and transforming ideas into tangible products. I'm always eager to collaborate on impactful projects and contribute to a dynamic team environment.
+                        </p>
+                        <div class="text-center md:text-left">
+                            <!-- Link to your actual resume PDF -->
+                            <a href="Attachments/MRUNALI KAMERIKAR RESUME.pdf" download="MRUNALI_KAMERIKAR_RESUME.pdf" class="btn-secondary inline-block" onclick="trackDownload('Resume', 'Download');">Download Resume</a>                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 md:py-28 bg-black px-6">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-4xl font-bold text-white text-center mb-12" data-aos="fade-up">My Technical Skills</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                    <!-- Python -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="0">
+                        <img src="images/download (1).png" alt="Python Logo" class="w-12 h-12 mx-auto mb-4 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/48x48/21262d/8b949e?text=Py';" />
+                        <h3 class="text-xl font-semibold text-white">Python</h3>
+                        <p class="text-gray-400 text-sm">(Proficient)</p>
+                    </div>
+                    <!-- Java -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="50">
+                        <img src="download (7).jpeg" alt="Java Logo" class="w-12 h-12 mx-auto mb-4 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/48x48/21262d/8b949e?text=Java';" />
+                        <h3 class="text-xl font-semibold text-white">Java</h3>
+                        <p class="text-gray-400 text-sm">(Intermediate)</p>
+                    </div>
+                    <!-- C / C++ -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="100">
+                        <img src="download (6).jpeg" alt="C/C++ Logo" class="w-12 h-12 mx-auto mb-4 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/48x48/21262d/8b949e?text=C++';" />
+                        <h3 class="text-xl font-semibold text-white">C / C++</h3>
+                        <p class="text-gray-400 text-sm">(Intermediate)</p>
+                    </div>
+                    <!-- JavaScript -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="150">
+                        <img src="download (5).jpeg" alt="JavaScript Logo" class="w-12 h-12 mx-auto mb-4 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/48x48/21262d/8b949e?text=JS';" />
+                        <h3 class="text-xl font-semibold text-white">JavaScript</h3>
+                        <p class="text-gray-400 text-sm">(Intermediate)</p>
+                    </div>
+                    <!-- R -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="200">
+                        <img src="download (1).jpeg" alt="R Logo" class="w-12 h-12 mx-auto mb-4 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/48x48/21262d/8b949e?text=R';" />
+                        <h3 class="text-xl font-semibold text-white">R</h3>
+                        <p class="text-gray-400 text-sm">(Intermediate)</p>
+                    </div>
+                    <!-- HTML / CSS -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="250">
+                        <img src="download (4).jpeg" alt="HTML/CSS Logo" class="w-12 h-12 mx-auto mb-4 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/48x48/21262d/8b949e?text=HTML/CSS';" />
+                        <h3 class="text-xl font-semibold text-white">HTML / CSS</h3>
+                        <p class="text-gray-400 text-sm">(Intermediate)</p>
+                    </div>
+                    <!-- React.js -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="300">
+                        <img src="download.png" alt="React.js Logo" class="w-12 h-12 mx-auto mb-4 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/48x48/21262d/8b949e?text=React';" />
+                        <h3 class="text-xl font-semibold text-white">React.js</h3>
+                        <p class="text-gray-400 text-sm">(Beginner)</p>
+                    </div>
+                    <!-- Tailwind CSS -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="350">
+                        <img src="download (3).jpeg" alt="Tailwind CSS Logo" class="w-12 h-12 mx-auto mb-4 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/48x48/21262d/8b949e?text=Tailwind';" />
+                        <h3 class="text-xl font-semibold text-white">Tailwind CSS</h3>
+                        <p class="text-gray-400 text-sm">(Intermediate)</p>
+                    </div>
+                    <!-- SQL -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="400">
+                        <img src="download (2).jpeg" alt="SQL Logo" class="w-12 h-12 mx-auto mb-4 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/48x48/21262d/8b949e?text=SQL';" />
+                        <h3 class="text-xl font-semibold text-white">SQL</h3>
+                        <p class="text-gray-400 text-sm">(Intermediate)</p>
+                    </div>
+                    <!-- MongoDB -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="450">
+                        <img src="download.jpeg" alt="MongoDB Logo" class="w-12 h-12 mx-auto mb-4 object-contain" onerror="this.onerror=null; this.src='https://placehold.co/48x48/21262d/8b949e?text=MongoDB';" />
+                        <h3 class="text-xl font-semibold text-white">MongoDB</h3>
+                        <p class="text-gray-400 text-sm">(Intermediate)</p>
+                    </div>
+                    <!-- NumPy / Pandas -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="500">
+                        <img src="https://placehold.co/48x48/21262d/8b949e?text=NumPy/Pandas" alt="NumPy/Pandas Logo" class="w-12 h-12 mx-auto mb-4 object-contain" />
+                        <h3 class="text-xl font-semibold text-white">NumPy / Pandas</h3>
+                        <p class="text-gray-400 text-sm">(Intermediate)</p>
+                    </div>
+                    <!-- Scikit-learn -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="550">
+                        <img src="https://placehold.co/48x48/21262d/8b949e?text=Scikit-learn" alt="Scikit-learn Logo" class="w-12 h-12 mx-auto mb-4 object-contain" />
+                        <h3 class="text-xl font-semibold text-white">Scikit-learn</h3>
+                        <p class="text-gray-400 text-sm">(Beginner)</p>
+                    </div>
+                    <!-- TensorFlow -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="600">
+                        <img src="https://placehold.co/48x48/21262d/8b949e?text=TensorFlow" alt="TensorFlow Logo" class="w-12 h-12 mx-auto mb-4 object-contain" />
+                        <h3 class="text-xl font-semibold text-white">TensorFlow</h3>
+                        <p class="text-gray-400 text-sm">(Beginner)</p>
+                    </div>
+                    <!-- AWS -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="650">
+                        <img src="https://placehold.co/48x48/21262d/8b949e?text=AWS" alt="AWS Logo" class="w-12 h-12 mx-auto mb-4 object-contain" />
+                        <h3 class="text-xl font-semibold text-white">AWS</h3>
+                        <p class="text-gray-400 text-sm">(Intermediate)</p>
+                    </div>
+                    <!-- Git/GitHub -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="700">
+                        <img src="https://placehold.co/48x48/21262d/8b949e?text=Git/GitHub" alt="Git/GitHub Logo" class="w-12 h-12 mx-auto mb-4 object-contain" />
+                        <h3 class="text-xl font-semibold text-white">Git/GitHub</h3>
+                        <p class="text-gray-400 text-sm">(Proficient)</p>
+                    </div>
+                    <!-- Data Structures & Algorithms -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="750">
+                        <img src="https://placehold.co/48x48/21262d/8b949e?text=DSA" alt="Data Structures & Algorithms Logo" class="w-12 h-12 mx-auto mb-4 object-contain" />
+                        <h3 class="text-xl font-semibold text-white">Data Structures & Algorithms</h3>
+                        <p class="text-gray-400 text-sm">(Beginner)</p>
+                    </div>
+                    <!-- Machine Learning Basics -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="800">
+                        <img src="https://placehold.co/48x48/21262d/8b949e?text=ML" alt="Machine Learning Logo" class="w-12 h-12 mx-auto mb-4 object-contain" />
+                        <h3 class="text-xl font-semibold text-white">Machine Learning Basics</h3>
+                        <p class="text-gray-400 text-sm">(Beginner)</p>
+                    </div>
+                    <!-- Cybersecurity Fundamentals -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="850">
+                        <img src="https://placehold.co/48x48/21262d/8b949e?text=Cybersecurity" alt="Cybersecurity Logo" class="w-12 h-12 mx-auto mb-4 object-contain" />
+                        <h3 class="text-xl font-semibold text-white">Cybersecurity Fundamentals</h3>
+                        <p class="text-gray-400 text-sm">(Intermediate)</p>
+                    </div>
+                    <!-- Microsoft Office -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="900">
+                        <img src="https://placehold.co/48x48/21262d/8b949e?text=Office" alt="Microsoft Office Logo" class="w-12 h-12 mx-auto mb-4 object-contain" />
+                        <h3 class="text-xl font-semibold text-white">Microsoft Office</h3>
+                        <p class="text-gray-400 text-sm">(Beginner)</p>
+                    </div>
+                    <!-- Canva -->
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="950">
+                        <img src="https://placehold.co/48x48/21262d/8b949e?text=Canva" alt="Canva Logo" class="w-12 h-12 mx-auto mb-4 object-contain" />
+                        <h3 class="text-xl font-semibold text-white">Canva</h3>
+                        <p class="text-gray-400 text-sm">(Beginner)</p>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-bold text-white text-center mt-16 mb-8" data-aos="fade-up">Soft Skills</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="0">
+                        <h3 class="text-xl font-semibold text-white">Strong Communication & Interpersonal Skills</h3>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="50">
+                        <h3 class="text-xl font-semibold text-white">Team Player, Collaborative Mindset</h3>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="100">
+                        <h3 class="text-xl font-semibold text-white">Strategic Clarity</h3>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="150">
+                        <h3 class="text-xl font-semibold text-white">Leadership Under Pressure</h3>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="text-xl font-semibold text-white">Innovative Problem Solving</h3>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg shadow-md text-center hover:bg-gray-700 transition duration-300 skill-card" data-aos="fade-up" data-aos-delay="250">
+                        <h3 class="text-xl font-semibold text-white">Adaptable, Proactive, Curious, Eager to Learn</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience Section -->
+        <section id="experience" class="py-20 md:py-28 bg-gray-900 px-6">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-4xl font-bold text-white text-center mb-12" data-aos="fade-up">Work & Internship Experience</h2>
+                <div class="space-y-10">
+                    <!-- Artificial Intelligence Intern @ Intrainz -->
+                    <div class="bg-gray-800 p-8 rounded-lg shadow-xl experience-card" data-aos="fade-up" data-aos-delay="0">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                            <h3 class="text-2xl font-semibold text-white">Artificial Intelligence Intern</h3>
+                            <span class="text-gray-400 text-md">Oct - Dec 2024</span>
+                        </div>
+                        <p class="text-indigo-400 font-medium text-lg mb-4">Intrainz</p>
+                        <ul class="list-disc list-inside text-gray-300 space-y-2">
+                            <li>Assisted in AI model deployment for industrial projects.</li>
+                            <li>Improved model performance through data workflow optimization.</li>
+                            <li><a href="Attachments/Internship Certificate @Mrunali Kamerikar.pdf" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Certificate', 'Intrainz AI Internship');">View Credential &rarr;</a></li>
+                        </ul>
+                    </div>
+                    <!-- Data Engineering Intern @ AWS Academy -->
+                    <div class="bg-gray-800 p-8 rounded-lg shadow-xl experience-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                            <h3 class="text-2xl font-semibold text-white">Data Engineering Intern</h3>
+                            <span class="text-gray-400 text-md">Jul - Sep 2024</span>
+                        </div>
+                        <p class="text-indigo-400 font-medium text-lg mb-4">AWS Academy</p>
+                        <ul class="list-disc list-inside text-gray-300 space-y-2">
+                            <li>Gained hands-on experience with ETL concepts using AWS tools.</li>
+                            <li>Simulated data pipelines and transformation processes in virtual labs.</li>
+                            <li><a href="Attachments/Mrunali  Kamerikar AWS Data Engineering.pdf" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Certificate', 'AWS Data Engineering Internship');">View Credential &rarr;</a></li>
+                        </ul>
+                    </div>
+                    <!-- AI-ML Intern (Virtual) @ Google Developers -->
+                    <div class="bg-gray-800 p-8 rounded-lg shadow-xl experience-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                            <h3 class="text-2xl font-semibold text-white">AI-ML Intern (Virtual)</h3>
+                            <span class="text-gray-400 text-md">Apr - Jun 2024</span>
+                        </div>
+                        <p class="text-indigo-400 font-medium text-lg mb-4">Google Developers</p>
+                        <ul class="list-disc list-inside text-gray-300 space-y-2">
+                            <li>Led NLP-focused ML challenges in a 4-member team.</li>
+                            <li>Executed data preprocessing, model training, and evaluation using Python.</li>
+                            <li><a href="Attachments/Mrunali  Kamerikar Google AI-ML Virtual Internship.pdf" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Certificate', 'Google AI-ML Internship');">View Credential &rarr;</a></li>
+                        </ul>
+                    </div>
+                    <!-- CodSoft Java Programming Virtual Internship -->
+                    <div class="bg-gray-800 p-8 rounded-lg shadow-xl experience-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                            <h3 class="text-2xl font-semibold text-white">Java Programming Virtual Intern</h3>
+                            <span class="text-gray-400 text-md">July 1, 2024 - July 31, 2024 (4 weeks)</span>
+                        </div>
+                        <p class="text-indigo-400 font-medium text-lg mb-4">CodSoft</p>
+                        <ul class="list-disc list-inside text-gray-300 space-y-2">
+                            <li>Successfully completed a 4-week virtual internship program in Java Programming.</li>
+                            <li>Showcased strong skills and made valuable contributions to tasks and projects.</li>
+                            <li>Gained hands-on experience in Java development in a virtual environment.</li>
+                            <li><a href="Attachments/Mrunali Kamerikar CodSoft Java Certificate.pdf" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Certificate', 'CodSoft Java Internship');">View Credential &rarr;</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certificates Section -->
+        <section id="certificates" class="py-20 md:py-28 bg-black px-6">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-4xl font-bold text-white text-center mb-12" data-aos="fade-up">Certificates & Achievements</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- AWS Academy Graduate - AWS Academy Cloud Architecting -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden certificate-card" data-aos="fade-up" data-aos-delay="0">
+                        <img src="https://placehold.co/600x300/21262d/8b949e?text=AWS+Cloud+Architecting" alt="AWS Cloud Architecting Certificate" class="w-full h-40 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x300/21262d/8b949e?text=Certificate';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-2">AWS Academy Graduate - Cloud Architecting</h3>
+                            <p class="text-gray-300 mb-2">Issued by: AWS Academy</p>
+                            <p class="text-gray-400 text-sm mb-4">Completed: July 2, 2025 (60 hours)</p>
+                            <a href="https://www.credly.com/go/nncw8yJB" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Credential', 'AWS Cloud Architecting Badge');">View Credential &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- AWS Academy Graduate - AWS Academy Cloud Foundations -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden certificate-card" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://placehold.co/600x300/21262d/8b949e?text=AWS+Cloud+Foundations" alt="AWS Cloud Foundations Certificate" class="w-full h-40 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x300/21262d/8b949e?text=Certificate';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-2">AWS Academy Graduate - Cloud Foundations</h3>
+                            <p class="text-gray-300 mb-2">Issued by: AWS Academy</p>
+                            <p class="text-gray-400 text-sm mb-4">Completed: September 7, 2024 (20 hours)</p>
+                            <a href="https://www.credly.com/go/TTkJW8aD" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Credential', 'AWS Cloud Foundations Badge');">View Credential &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- AWS Academy Graduate - AWS Academy Data Engineering -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden certificate-card" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://placehold.co/600x300/21262d/8b949e?text=AWS+Data+Engineering" alt="AWS Data Engineering Certificate" class="w-full h-40 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x300/21262d/8b949e?text=Certificate';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-2">AWS Academy Graduate - Data Engineering</h3>
+                            <p class="text-gray-300 mb-2">Issued by: AWS Academy</p>
+                            <p class="text-gray-400 text-sm mb-4">Completed: August 28, 2024 (40 hours)</p>
+                            <a href=" https://www.credly.com/go/eA5DLPlO" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Credential', 'AWS Data Engineering Badge');">View Credential &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- SQL for Data Science -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden certificate-card" data-aos="fade-up" data-aos-delay="300">
+                        <img src="https://placehold.co/600x300/21262d/8b949e?text=SQL+for+Data+Science" alt="SQL for Data Science Certificate" class="w-full h-40 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x300/21262d/8b949e?text=Certificate';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-2">SQL for Data Science</h3>
+                            <p class="text-gray-300 mb-2">Issued by: Great Learning Academy</p>
+                            <p class="text-gray-400 text-sm mb-4">Completed: July 2024</p>
+                            <a href="https://verify.mygreatlearning.com/ZZOCHSKK" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Credential', 'SQL for Data Science');">Verify Credential &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- Advanced R Programming for Data Analytics in Business -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden certificate-card" data-aos="fade-up" data-aos-delay="400">
+                        <img src="https://placehold.co/600x300/21262d/8b949e?text=Advanced+R+Programming" alt="Advanced R Programming Certificate" class="w-full h-40 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x300/21262d/8b949e?text=Certificate';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-2">Advanced R Programming for Data Analytics in Business</h3>
+                            <p class="text-gray-300 mb-2">Issued by: NPTEL (IIT Kanpur)</p>
+                            <p class="text-gray-400 text-sm mb-4">Completed: Jul-Oct 2024 (12 week course)</p>
+                            <a href="Attachments/Advanced R Programming for Data Analytics in Business.pdf" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Certificate', 'Advanced R Programming');">Verify Credential &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- Programming in Java (NPTEL) -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden certificate-card" data-aos="fade-up" data-aos-delay="500">
+                        <img src="https://placehold.co/600x300/21262d/8b949e?text=Programming+in+Java" alt="Programming in Java Certificate" class="w-full h-40 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x300/21262d/8b949e?text=Certificate';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-2">Programming in Java</h3>
+                            <p class="text-gray-300 mb-2">Issued by: NPTEL (IIT Kharagpur)</p>
+                            <p class="text-gray-400 text-sm mb-4">Completed: Jan-Apr 2024 (12 week course)</p>
+                            <a href="Attachments/Mrunali Kamerikar Certificate Programming In Java.pdf" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Certificate', 'NPTEL Java Programming');">Verify Credential &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- Fundamentals of Cybersecurity (EDU-102) -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden certificate-card" data-aos="fade-up" data-aos-delay="600">
+                        <img src="https://placehold.co/600x300/21262d/8b949e?text=Cybersecurity+Fundamentals" alt="Fundamentals of Cybersecurity Certificate" class="w-full h-40 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x300/21262d/8b949e?text=Certificate';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-2">Fundamentals of Cybersecurity (EDU-102)</h3>
+                            <p class="text-gray-300 mb-2">Issued by: Zscaler Training</p>
+                            <p class="text-gray-400 text-sm mb-4">Valid: Jan 4, 2025 - Jan 4, 2027</p>
+                            <a href="https://verify.skilljar.com/c/jrpfjqyxsbiv" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Credential', 'Cybersecurity Fundamentals');">View Credential &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- Programming with C and C++ NDSC Certificate -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden certificate-card" data-aos="fade-up" data-aos-delay="700">
+                        <img src="https://placehold.co/600x300/21262d/8b949e?text=C++" alt="Programming with C and C++ Certificate" class="w-full h-40 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x300/21262d/8b949e?text=Certificate';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-2">Programming with C and C++</h3>
+                            <p class="text-gray-300 mb-2">Issued by: Scholiverse Educare Private Limited (Internshala Trainings)</p>
+                            <p class="text-gray-400 text-sm mb-4">Issued: February 4, 2025</p>
+                            <a href="Attachments/Programming with C and C++ NDSC Certificate CAN_35822500_4666583.pdf" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Certificate', 'C++ Programming');">Verify Credential &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- Python NDSC Certificate -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden certificate-card" data-aos="fade-up" data-aos-delay="800">
+                        <img src="https://placehold.co/600x300/21262d/8b949e?text=Python" alt="Python Programming Certificate" class="w-full h-40 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x300/21262d/8b949e?text=Certificate';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-2">Programming with Python</h3>
+                            <p class="text-gray-300 mb-2">Issued by: Scholiverse Educare Private Limited (Internshala Trainings)</p>
+                            <p class="text-gray-400 text-sm mb-4">Issued: January 12, 2025</p>
+                            <a href="Attachments/Python NDSC Certificate CAN_32991579_4293325.pdf" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Certificate', 'Python Programming');">Verify Credential &rarr;</a>
+                        </div>
+                    </div>
+                    <!-- TATA Crucible Campus Quiz 2024 -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden certificate-card" data-aos="fade-up" data-aos-delay="900">
+                        <img src="https://placehold.co/600x300/21262d/8b949e?text=TATA+Crucible+Quiz" alt="TATA Crucible Campus Quiz Participation Certificate" class="w-full h-40 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x300/21262d/8b949e?text=Certificate';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-2">TATA Crucible Campus Quiz 2024</h3>
+                            <p class="text-gray-300 mb-2">Issued by: Tata Group</p>
+                            <p class="text-gray-400 text-sm mb-4">Participation Certificate</p>
+                            <a href="Attachments/Mrunali Kamerikar Tata.jpg" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300" onclick="trackDownload('Certificate', 'TATA Crucible Quiz');">View Details &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 md:py-28 bg-gray-900 px-6">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-4xl font-bold text-white text-center mb-12" data-aos="fade-up">My Projects</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <!-- Project: Smart Quiz Application -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden project-card" data-aos="fade-up" data-aos-delay="0">
+                        <img src="https://placehold.co/600x400/21262d/8b949e?text=Smart+Quiz+App" alt="Smart Quiz Application" class="w-full h-48 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/21262d/8b949e?text=Project';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-3">Smart Quiz Application</h3>
+                            <p class="text-gray-300 mb-4">
+                                Built a full-stack quiz platform with real-time proctoring and dynamic analytics. Focused on creating an interactive and secure testing environment.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-orange-600 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">HTML</span>
+                                <span class="bg-blue-600 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">CSS</span>
+                                <span class="bg-yellow-600 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">JavaScript</span>
+                                <span class="bg-green-600 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">Python</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <a href="#" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300">Live Demo &rarr;</a>
+                                <a href="#" class="text-gray-400 hover:text-gray-300 transition duration-300">GitHub &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project: Personal Portfolio Website (This one!) -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden project-card" data-aos="fade-up" data-aos-delay="100">
+                        <img src="https://placehold.co/600x400/21262d/8b949e?text=Portfolio+Website" alt="Personal Portfolio Website" class="w-full h-48 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/21262d/8b949e?text=Project';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-3">Personal Portfolio Website</h3>
+                            <p class="text-gray-300 mb-4">
+                                Developed and deployed a responsive portfolio website showcasing skills, experience, and projects, with GitHub and resume integration.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-orange-600 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">HTML</span>
+                                <span class="bg-blue-600 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">CSS</span>
+                                <span class="bg-yellow-600 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">JavaScript</span>
+                                <span class="bg-sky-600 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">Tailwind CSS</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <a href="#" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300">Live Demo &rarr;</a>
+                                <a href="#" class="text-gray-400 hover:text-gray-300 transition duration-300">GitHub &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Project: Intelligent Chatbot -->
+                    <div class="bg-gray-800 rounded-lg shadow-xl overflow-hidden project-card" data-aos="fade-up" data-aos-delay="200">
+                        <img src="https://placehold.co/600x400/21262d/8b949e?text=Chatbot+Project" alt="Chatbot Project" class="w-full h-48 object-cover" onerror="this.onerror=null; this.src='https://placehold.co/600x400/21262d/8b949e?text=Project';" />
+                        <div class="p-6">
+                            <h3 class="text-2xl font-semibold text-white mb-3">Intelligent Chatbot</h3>
+                            <p class="text-gray-300 mb-4">
+                                Currently developing an intelligent chatbot application focused on natural language understanding and interactive responses. Aims to provide efficient information retrieval.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-green-600 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">Python</span>
+                                <span class="bg-red-600 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">NLP</span>
+                                <span class="bg-yellow-600 text-white text-xs font-medium px-2.5 py-0.5 rounded-full">Machine Learning</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <a href="#" class="text-indigo-400 hover:text-indigo-300 font-semibold transition duration-300">Live Demo &rarr;</a>
+                                <a href="#" class="text-gray-400 hover:text-gray-300 transition duration-300">GitHub &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 md:py-28 bg-black px-6">
+            <div class="container mx-auto max-w-2xl">
+                <h2 class="text-4xl font-bold text-white text-center mb-12" data-aos="fade-up">Get In Touch</h2>
+                <p class="text-lg text-gray-300 text-center mb-8" data-aos="fade-up" data-aos-delay="100">
+                    I'm actively seeking new opportunities and collaborations. Feel free to reach out to discuss potential roles or exciting projects!
+                </p>
+                <form id="contactForm" class="bg-gray-800 p-8 rounded-lg shadow-xl" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mb-6">
+                        <label for="name" class="block text-gray-300 text-sm font-bold mb-2">Name</label>
+                        <input type="text" id="name" name="name" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-gray-700 border-gray-600 text-white" placeholder="Your Name" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="email" class="block text-gray-300 text-sm font-bold mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-gray-700 border-gray-600 text-white" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block text-gray-300 text-sm font-bold mb-2">Message</label>
+                        <textarea id="message" name="message" rows="6" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-gray-700 border-gray-600 text-white" placeholder="Your message..." required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </div>
+                </form>
+                <div class="mt-8 text-center text-gray-400" data-aos="fade-up" data-aos-delay="300">
+                    <p class="mb-2">Email: <a href="mailto:mrunali.0482@gmail.com" class="text-indigo-400 hover:underline">mrunali.0482@gmail.com</a></p>
+                    <p class="mb-2">Phone: +91 62677 73459</p>
+                    <p>LinkedIn: <a href="https://www.linkedin.com/in/mrunali-kamerikar" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:underline">linkedin.com/in/mrunali-kamerikar</a></p>
+                    <!-- Social Media Icons with Glow -->
+                    <div class="flex justify-center space-x-6 mt-6">
+                        <a href="https://github.com/yourusername" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition duration-300 social-icon-glow" style="--icon-color: #ffffff;">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.499.09.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.529 2.341 1.088 2.91.828.092-.643.35-1.088.636-1.338-2.22-.253-4.555-1.119-4.555-4.933 0-1.091.39-1.983 1.029-2.675-.103-.253-.446-1.266.098-2.642 0 0 .84-.268 2.75 1.022A9.607 9.607 0 0112 6.878c.85.004 1.7.115 2.5.338 1.91-1.291 2.75-1.022 2.75-1.022.546 1.376.202 2.389.099 2.642.64.692 1.028 1.584 1.028 2.675 0 3.822-2.339 4.67-4.566 4.922.359.31.678.921.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482C21.137 20.19 24 16.437 24 12.017 24 6.484 19.522 2 14 2h-2z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <a href="https://linkedin.com/in/mrunali-kamerikar" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white transition duration-300 social-icon-glow" style="--icon-color: #0077B5;">
+                            <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" /></svg>
+                        </a>
+                        <!-- Add more social media icons as needed -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-8 text-center text-gray-400 text-sm">
+        <div class="container mx-auto px-6">
+            <p>&copy; 2025 Mrunali Kamerikar. All rights reserved.</p>
+            <p class="mt-2">Built with ❤️ and Code.</p>
+        </div>
+    </footer>
+
+    <!-- AOS JS for scroll animations -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false,
+        });
+
+        // JavaScript for dynamic effects and animations
+
+        // 1. Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Sticky Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-gray-900', 'bg-opacity-90', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-gray-900', 'bg-opacity-90', 'shadow-lg');
+            }
+        });
+
+        // 3. Smooth Scroll for all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 4. Typing Effect for Hero Subtitle
+        const typingTextElement = document.getElementById('typing-text');
+        const phrases = [
+            "Aspiring Data Scientist",
+            "Artificial Intelligence Enthusiast",
+            
+            "Data Engineer",
+            "Problem Solver"
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeEffect() {
+            const currentPhrase = phrases[phraseIndex];
+            if (isDeleting) {
+                typingTextElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingTextElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                setTimeout(() => isDeleting = true, 1500); // Pause at end of typing
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+            }
+
+            const typingSpeed = isDeleting ? 70 : 150; // Faster deleting, slower typing
+            setTimeout(typeEffect, typingSpeed);
+        }
+
+        // Start typing effect when the page loads
+        document.addEventListener('DOMContentLoaded', typeEffect);
+
+        // 5. Skill Progress Bar Animations
+        // Using Intersection Observer to trigger animations when elements are in view
+        const skillProgressContainers = document.querySelectorAll('.progress-bar-container');
+
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const progressBarFill = entry.target.querySelector('.progress-bar-fill');
+                    const proficiency = entry.target.dataset.proficiency;
+                    // Apply width based on data-proficiency
+                    progressBarFill.style.width = proficiency;
+                    // Stop observing once animated
+                    skillObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.8 // Trigger when 80% of the element is visible
+        });
+
+        skillProgressContainers.forEach(container => {
+            skillObserver.observe(container);
+        });
+
+        // 6. Social Media Icon Glow (CSS variable for color)
+        // This is handled by CSS directly using --icon-color variable
+
+        // In your <script> tag at the bottom of Portfolio.html
+
+        document.getElementById('contactForm').addEventListener('submit', async function(event) {
+        event.preventDefault(); // Prevent default form submission
+
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const message = document.getElementById('message').value;
+
+        const formData = {
+            name: name,
+            email: email,
+            message: message
+        };
+
+        try {
+            // This is the part we are focused on modifying and understanding
+            const response = await fetch('http://127.0.0.1:8000/api/contact/', { // This URL is crucial
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                alert('Message sent successfully!');
+                this.reset(); // Clear the form
+            } else {
+                alert(`Failed to send message: ${result.message || 'Unknown error'}`);
+            }
+        } catch (error) {
+            console.error('Error sending message:', error);
+            alert('An error occurred while sending your message. Please try again later.');
+        }
+    });
+
+    // Google Analytics Event Tracking Function
+        function trackDownload(category, action, label = '') {
+            // Check if Google Analytics (gtag.js) is loaded
+            if (typeof gtag === 'function') {
+                gtag('event', action, {
+                    'event_category': category,
+                    'event_label': label
+                });
+                console.log(`GA Event Sent: Category: ${category}, Action: ${action}, Label: ${label}`);
+            } else {
+                console.warn('Google Analytics gtag.js not loaded. Cannot track event.');
+            }
+        }
+
+        // Contact Form Submission (remains largely the same, but with HTML5 validation reliance)
+        document.getElementById('contactForm').addEventListener('submit', async function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // Basic HTML5 validation already handles required fields, but a final check won't hurt
+            if (!name || !email || !message) {
+                alert('Please fill in all required fields.'); // This alert might be redundant with HTML5 native validation popups
+                return;
+            }
+
+            const formData = {
+                name: name,
+                email: email,
+                message: message
+            };
+
+            // Disable button and show loading state
+            const submitButton = this.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.textContent = 'Sending...';
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/contact/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    alert('Message sent successfully!');
+                    this.reset(); // Clear the form
+                } else {
+                    alert(`Failed to send message: ${result.message || 'Unknown error occurred.'}`);
+                    console.error('Backend error:', result);
+                }
+            } catch (error) {
+                console.error('Error sending message:', error);
+                alert('An error occurred while sending your message. Please check your console for details.');
+            } finally {
+                // Re-enable button and restore text
+                submitButton.disabled = false;
+                submitButton.textContent = 'Send Message';
+            }
+        });
+    </script>
+</body>
+</html>
